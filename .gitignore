@@ -1,0 +1,16 @@
+
+# macOS metadata
+.DS_Store
+
+# Swift Package Manager & Xcode Build Artifacts
+.swiftpm/
+.build/
+DerivedData/
+
+# Binary distributions (hosted as GitHub Release assets instead of Git history)
+*.xcframework
+*.zip
+
+# User-specific Xcode state
+xcuserdata/
+*.xcuserstate

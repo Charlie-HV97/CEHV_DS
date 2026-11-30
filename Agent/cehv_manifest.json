@@ -1,0 +1,303 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "meta": {
+    "name": "CEHV_DS Component & Agent Manifest",
+    "version": "1.0.0",
+    "description": "Machine-readable component metadata and AI coding directives for CEHV_DS. Designed for Cursor, Claude Code, GitHub Copilot, and Antigravity.",
+    "framework": "SwiftUI",
+    "platforms": ["iOS 18+", "macOS 15+", "visionOS 1+"],
+    "distribution": "Pre-compiled XCFramework binary via Swift Package Manager"
+  },
+  "theming_rules": {
+    "injection_modifier": ".brandTheme(theme)",
+    "turnkey_struct": "DSBrand(id:name:primary:secondary:tintedNeutral:accent:tertiary:)",
+    "protocol": "BrandTheme",
+    "color_builder": "ColorRamp(hex: \"#RRGGBB\")",
+    "density_modifier": ".contentDensity(.compact | .normal | .comfy)",
+    "directive": "Never hardcode raw system hex colors or Apple default controls. Always resolve to CEHV_DS components and inject the client brand at the app root."
+  },
+  "components": {
+    "atoms": [
+      {
+        "name": "DSButton",
+        "description": "Primary tactile interactive button with density scaling and 44pt HIG touch floor.",
+        "syntax": "DSButton(\"Action Title\", variant: .primary, size: .medium, icon: Image(systemName: \"arrow.right\")) { performAction() }",
+        "parameters": {
+          "title": "String",
+          "variant": [".brand", ".primary", ".secondary", ".ghost", ".destructive"],
+          "size": [".small (32pt)", ".medium (40pt)", ".large (48pt)"],
+          "icon": "Image? (optional)",
+          "iconPosition": [".leading", ".trailing"],
+          "isLoading": "Bool (default false)",
+          "isDisabled": "Bool (default false)"
+        },
+        "tokens_consumed": [
+          "theme.radii.button",
+          "theme.strokes.button",
+          "semantics.buttonPrimaryBackground",
+          "theme.motion.controlToggle"
+        ]
+      },
+      {
+        "name": "DSIconButton",
+        "description": "Dedicated 1:1 square/circular icon button with mandatory VoiceOver accessibilityLabel.",
+        "syntax": "DSIconButton(\"magnifyingglass\", accessibilityLabel: \"Search\", variant: .ghost) { openSearch() }",
+        "parameters": {
+          "icon": "String (SF Symbol name)",
+          "accessibilityLabel": "String (required for a11y)",
+          "variant": [".brand", ".primary", ".secondary", ".ghost", ".destructive"],
+          "size": [".small", ".medium", ".large"],
+          "shape": [".circle", ".roundedRectangle"]
+        }
+      },
+      {
+        "name": "DSTextField",
+        "description": "Standard single-line text entry with focus rings, floating/inline label, clear button, and error state.",
+        "syntax": "DSTextField(\"Email Address\", text: $email, leadingIcon: \"envelope\")",
+        "parameters": {
+          "placeholder": "String",
+          "text": "Binding<String>",
+          "leadingIcon": "String? (optional SF Symbol name)",
+          "trailingIcon": "String? (optional SF Symbol name)",
+          "status": [".default", ".success", ".warning", ".error", ".info"],
+          "helperText": "String? (optional subtitle/validation hint)"
+        }
+      },
+      {
+        "name": "DSTextArea",
+        "description": "Multi-line text area with line clamping and tokenized border containment.",
+        "syntax": "DSTextArea(\"Feedback\", text: $feedback, maxLines: 6)",
+        "parameters": {
+          "placeholder": "String",
+          "text": "Binding<String>",
+          "maxLines": "Int? (optional clamp)",
+          "status": [".default", ".success", ".warning", ".error"]
+        }
+      },
+      {
+        "name": "DSCheckBox",
+        "description": "Accessible checkbox supporting binary and tri-state selection with 44pt touch boundary.",
+        "syntax": "DSCheckBox(\"Agree to Terms\", isOn: $isAgreed)",
+        "parameters": {
+          "text": "String",
+          "subtitle": "String? (optional secondary text)",
+          "isOn": "Binding<Bool>",
+          "selectionStatus": "Binding<DSSelectionStatus>? (for tri-state .unselected, .selected, .indeterminate)",
+          "isDisabled": "Bool"
+        }
+      },
+      {
+        "name": "DSRadioSelector",
+        "description": "Mutually exclusive value selector adhering to 44pt touch area.",
+        "syntax": "DSRadioSelector(value: .yearly, selectedValue: $billingCycle, label: \"Yearly (Save 20%)\")",
+        "parameters": {
+          "value": "T: Hashable",
+          "selectedValue": "Binding<T>",
+          "label": "String"
+        }
+      },
+      {
+        "name": "DSToggle",
+        "description": "Spring-animated toggle switch with semantic controlTrack styling.",
+        "syntax": "DSToggle(\"Push Notifications\", isOn: $notificationsEnabled)",
+        "parameters": {
+          "label": "String",
+          "isOn": "Binding<Bool>"
+        }
+      },
+      {
+        "name": "DSStatusTag",
+        "description": "Compact metadata pill indicating system or entity state.",
+        "syntax": "DSStatusTag(\"Active\", status: .success)",
+        "parameters": {
+          "label": "String",
+          "status": [".success", ".warning", ".error", ".info", ".neutral"],
+          "icon": "Image? (optional override)"
+        }
+      },
+      {
+        "name": "DSAvatar",
+        "description": "User profile avatar with 3-tier fallback (Image -> Initials -> Icon) and presence badge.",
+        "syntax": "DSAvatar(name: \"Alex Morgan\", size: .large, presence: .online)",
+        "parameters": {
+          "image": "Image? (tier 1: photo)",
+          "name": "String? (tier 2: initials automatically derived from name)",
+          "size": [".small (32pt)", ".medium (40pt)", ".large (48pt)"],
+          "presence": ["nil", ".online", ".away", ".busy", ".offline"],
+          "hasBorder": "Bool (default true)"
+        }
+      },
+      {
+        "name": "DSProgressBar",
+        "description": "Determinate or indeterminate progress bar with continuous smooth motion.",
+        "syntax": "DSProgressBar(\"Download\", value: 65.0)",
+        "parameters": {
+          "label": "String? (optional)",
+          "value": "Double? (0.0 ... 100.0, nil for indeterminate loop)",
+          "in": "ClosedRange<Double> (default 0.0...100.0)",
+          "axis": [".horizontal", ".vertical"]
+        }
+      },
+      {
+        "name": "DSDivider",
+        "description": "Dual-axis semantic divider with stroke weight tiers.",
+        "syntax": "DSDivider(.subtle, axis: .horizontal)",
+        "parameters": {
+          "style": [".subtle", ".default", ".strong"],
+          "axis": [".horizontal", ".vertical"],
+          "isAccent": "Bool (default false)"
+        }
+      }
+    ],
+    "molecules": [
+      {
+        "name": "DSCard",
+        "description": "Foundational content container with tokenized elevation, surface colors, and rounded borders.",
+        "syntax": "DSCard { VStack(alignment: .leading, spacing: 12) { Text(\"Card Content\") } }",
+        "parameters": {
+          "action": "(() -> Void)? (optional click action)",
+          "content": "@ViewBuilder closure"
+        },
+        "modifiers": [
+          ".dsCardStyle(.elevated | .outlined | .flat | .frosted)"
+        ]
+      },
+      {
+        "name": "DSPageHeader",
+        "description": "Top-level view header with title, subtitle, navigation items, and action cluster.",
+        "syntax": "DSPageHeader(\"Account Settings\", subtitle: \"Manage your profile and security credentials\")",
+        "parameters": {
+          "title": "String",
+          "subtitle": "String?",
+          "tools": "[DSToolItem] (optional button actions)",
+          "onClose": "(() -> Void)? (optional dismiss action)"
+        }
+      },
+      {
+        "name": "DSActionGroup",
+        "description": "Declarative button group container managing responsive action cascades.",
+        "syntax": "DSActionGroup { DSButton(\"Confirm\", variant: .brand) { ... }; DSButton(\"Cancel\", variant: .ghost) { ... } }",
+        "parameters": {
+          "content": "@ViewBuilder closure"
+        }
+      },
+      {
+        "name": "DSSearchBar",
+        "description": "Standardized search input with clear button and spring-animated cancel action.",
+        "syntax": "DSSearchBar(text: $query, placeholder: \"Search customers...\")",
+        "parameters": {
+          "text": "Binding<String>",
+          "placeholder": "String",
+          "onSearch": "((String) -> Void)?"
+        }
+      },
+      {
+        "name": "DSSegmentedControl",
+        "description": "Coordinated sliding pill indicator selector using matched geometry spring physics.",
+        "syntax": "DSSegmentedControl(selection: $tab, items: [\"Overview\", \"Activity\", \"Billing\"])",
+        "parameters": {
+          "selection": "Binding<T: Hashable>",
+          "items": "[T]"
+        }
+      },
+      {
+        "name": "DSAccordion",
+        "description": "Smooth 180-degree progressive disclosure container with spring bento physics.",
+        "syntax": "DSAccordion(\"What is your return policy?\", isExpanded: $isOpen) { Text(\"30-day policy...\") }",
+        "parameters": {
+          "title": "String",
+          "isExpanded": "Binding<Bool>",
+          "content": "@ViewBuilder closure"
+        }
+      },
+      {
+        "name": "DSDateSelector",
+        "description": "Tactile date input control triggering single-date or range calendar selection.",
+        "syntax": "DSDateSelector(\"Scheduled Date\", selectedDate: $appointmentDate)",
+        "parameters": {
+          "title": "String",
+          "selectedDate": "Binding<Date>"
+        }
+      },
+      {
+        "name": "DSCodeInput",
+        "description": "PIN / SMS OTP verification code input with auto-advance and error shake animation.",
+        "syntax": "DSCodeInput(6, input: $pin) { code in verifyPin(code) }",
+        "parameters": {
+          "length": "Int (default 6)",
+          "input": "Binding<String>",
+          "onComplete": "((String) -> Void)?"
+        }
+      }
+    ],
+    "organisms": [
+      {
+        "name": "DSAlert",
+        "description": "Modal feedback dialog with status icon, title, message, and action pairing.",
+        "syntax": "DSAlert(status: .warning, title: \"Discard Changes?\", message: \"Unsaved edits will be lost.\", primaryAction: DSButton(\"Discard\", variant: .destructive) { ... })",
+        "parameters": {
+          "status": [".success", ".warning", ".error", ".info"],
+          "title": "String",
+          "message": "String",
+          "primaryAction": "DSButton",
+          "secondaryAction": "DSButton?"
+        }
+      },
+      {
+        "name": "DSToast",
+        "description": "Non-blocking floating status notification banner with auto-dismiss timer.",
+        "syntax": "DSToast(message: \"Saved successfully\", status: .success, isPresented: $showToast)",
+        "parameters": {
+          "message": "String",
+          "status": "DSStatus",
+          "isPresented": "Binding<Bool>"
+        }
+      },
+      {
+        "name": "DSBottomSheet",
+        "description": "Spatial modal bottom sheet drawer with grabber handle and drag dismissal physics.",
+        "syntax": "DSBottomSheet(isPresented: $showSheet, detents: [.medium, .large]) { SheetContentView() }",
+        "parameters": {
+          "isPresented": "Binding<Bool>",
+          "detents": "[BrandLayout.sheetDetents]",
+          "content": "@ViewBuilder closure"
+        }
+      },
+      {
+        "name": "DSBentoGrid",
+        "description": "2D coordinate matrix and responsive bento grid with priority auto-packing.",
+        "syntax": "DSBentoGrid(columns: 2) { BentoItem1(); BentoItem2() }",
+        "parameters": {
+          "columns": "Int",
+          "content": "@ViewBuilder closure"
+        }
+      }
+    ],
+    "templates": [
+      {
+        "name": "DSSkeleton",
+        "description": "Continuous specular shimmer placeholder modifier for loading states.",
+        "syntax": "CardView().dsSkeleton(isLoading: isFetchingData)",
+        "parameters": {
+          "isLoading": "Bool"
+        }
+      },
+      {
+        "name": "DSEmptyView",
+        "description": "Zero-data placeholder template with decorative icon suppression and primary CTA slot.",
+        "syntax": "DSEmptyView(title: \"No Orders Found\", subtitle: \"Place an order to see it listed here.\", icon: \"bag\", actionTitle: \"Start Shopping\") { navigateToShop() }",
+        "parameters": {
+          "title": "String",
+          "subtitle": "String",
+          "icon": "String (systemName)",
+          "actionTitle": "String?",
+          "action": "(() -> Void)?"
+        }
+      }
+    ]
+  },
+  "patterns": {
+    "standard_form": "VStack(spacing: 16) {\n    DSTextField(\"Full Name\", text: $name)\n    DSTextField(\"Email\", text: $email)\n    DSToggle(\"Subscribe to newsletter\", isOn: $subscribe)\n    DSActionGroup(primary: DSButton(\"Save\") { ... }, secondary: DSButton(\"Cancel\", variant: .ghost) { ... })\n}",
+    "settings_card": "DSCard(elevation: .low) {\n    VStack(alignment: .leading, spacing: 16) {\n        Text(\"Preferences\").dsFont(.h4)\n        DSToggle(\"Dark Mode\", isOn: $isDark)\n        DSDivider()\n        DSToggle(\"Push Notifications\", isOn: $notify)\n    }\n}"
+  }
+}
