@@ -26,14 +26,14 @@ Engineered in Swift 6 for iOS 18+, macOS 15+, and visionOS 1+.
 2. Navigate to **File > Add Package Dependencies...**
 3. Enter the repository URL:
    ```text
-   https://github.com/charlieherbozo/CEHV_DS.git
+   https://github.com/Charlie-HV97/CEHV_DS.git
    ```
 4. Select **Exact Version** or **Up to Next Major** and add `CEHV_DS` to your app target.
 
 ### In `Package.swift`
 ```swift
 dependencies: [
-    .package(url: "https://github.com/charlieherbozo/CEHV_DS.git", from: "1.0.0")
+    .package(url: "https://github.com/Charlie-HV97/CEHV_DS.git", from: "1.0.0")
 ],
 targets: [
     .target(
