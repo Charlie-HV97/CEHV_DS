@@ -20,7 +20,7 @@ let package = Package(
         .binaryTarget(
             name: "CEHV_DS",
             url: "https://github.com/Charlie-HV97/CEHV_DS/releases/download/v1.0.0/CEHV_DS.xcframework.zip",
-            checksum: "2b40a33a85b74608cde4e87e2fba4d95638ca3a09b8ff1276dea6b52fce666c3"
+            checksum: "41dd33d4681f4c3f2dec58e6ca43b048fbd9a92ab1fc5434511dcf2432557834"
         )
     ]
 )
